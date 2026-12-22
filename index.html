@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fern Challenge: gençler için ücretsiz, bilgi ve yaratıcılık odaklı dönemsel etkinlik.">
+<meta property="og:title" content="Fern Challenge — 7 Gün, 7 Küçük Adım">
+<meta property="og:description" content="Fern & Hearth Therapy gençlik etkinliği">
+<title>Fern Challenge | Fern &amp; Hearth Therapy</title>
+<style>
+:root{color-scheme:light;--ink:#294237;--muted:#616f65;--bg:#f8f6ed;--green:#355c49;--line:#d6ded3}*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;margin:0}main{max-width:900px;margin:auto;padding:22px 20px 70px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:18px}header strong{font-size:14px;letter-spacing:.06em}.hero{background:#e4eadf;border-radius:26px;padding:clamp(24px,7vw,65px);margin-top:24px}h1{font:500 clamp(42px,8vw,76px)/1.04 Georgia,serif;margin:16px 0}h2{font:500 30px/1.2 Georgia,serif}p{color:var(--muted)}.logo{font-size:35px}.cta{display:inline-block;padding:13px 22px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;min-height:44px}.cta:focus-visible,button:focus-visible{outline:3px solid #a7ba92;outline-offset:3px}.cta[aria-disabled=true]{opacity:.5;pointer-events:none}button{background:none;border:1px solid var(--line);padding:10px 15px;border-radius:10px;color:var(--ink);font:inherit;cursor:pointer}.small{font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.stat{padding:14px;border:1px solid #c7d4c6;border-radius:12px}.stat strong{display:block;font-size:24px}.days{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.day{background:#fff;border:1px solid var(--line);padding:16px;border-radius:14px;display:flex;gap:12px;align-items:center}.num{background:#dce7d9;border-radius:50%;width:35px;height:35px;display:grid;place-items:center;flex:none}.fine{border-top:1px solid var(--line);font-size:14px;padding-top:20px;margin-top:32px}a{color:var(--green)}@media(max-width:560px){.stats{grid-template-columns:1fr}.days{grid-template-columns:1fr}.stat strong{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><span class="logo" aria-hidden="true">🌿</span> <strong>FERN &amp; HEARTH THERAPY</strong></div><button id="language" type="button">EN</button></header>
+<section class="hero">
+<div class="small">FERN NEW YEAR CHALLENGE 2027</div>
+<h1 id="title">7 Gün, 7 Küçük Adım</h1>
+<p id="lead">Öğren, düşün, üret. Yeni yıla kendi hızında küçük ama anlamlı bir adımla başla.</p>
+<div class="stats">
+<div class="stat"><strong id="daysNum">7 gün</strong><span id="date">25–31 Aralık 2026</span></div>
+<div class="stat"><strong>4.500 TL</strong><span id="prizes">2.000 · 1.500 · 1.000 TL</span></div>
+<div class="stat"><strong id="free">Ücretsiz</strong><span id="age">14–19 yaş</span></div>
+</div>
+<a class="cta" id="start" aria-disabled="true" href="#">Katılımcı ekranını aç</a>
+<p class="small" id="access">Etkinlik başlamadan önce başvur; katılım kodu veli/vasinin (18+ için kendi) e-posta onayından sonra oluşur.</p>
+<p class="small" id="setup" hidden></p>
+</section>
+<section><h2 id="journey">Yedi günlük yolculuk</h2><div class="days" id="dayList"></div></section>
+<section class="fine"><h2 id="rulesTitle">Katılım ilkeleri</h2><p id="rules">Ücretsiz ve beceriye dayalı. Takip, beğeni, satın alma veya kura yok. Kişisel bilgiler ve psikolojik deneyimler yarışma içeriği değildir. İlk üç derece toplam puana göre belirlenir; kazanan LC Waikiki Dijital Hediye Kartı veya Amazon.com.tr Hediye Kartı seçer. Ayrıntılar katılımcı ekranında.</p>
+<p><a href="https://www.fernhearththerapy.com/" id="blog">Fern &amp; Hearth Therapy bloguna dön</a></p>
+<p id="disclaimer">Eğitsel etkinliktir; psikolojik değerlendirme veya tedavi değildir.</p></section>
+</main>
+<script>
+'use strict';
+const APP_URL='./participant.html';
+const days=[['Küçük Adımlar','Little Steps'],['Bir Başkasının Gözünden',"Through Someone Else’s Eyes"],['Fern Bilgi Yarışması','Fern Knowledge Quiz'],['Kelimelerin Gücü','The Power of Words'],['Zihnini Keşfet','Explore Your Mind'],['Hikâyenin Sonu Sende','The Ending Is Yours'],['Gelecekteki Kendime','To My Future Self']];
+const data={
+ title:['7 Gün, 7 Küçük Adım','7 Days, 7 Little Steps'],
+ lead:['Öğren, düşün, üret. Yeni yıla kendi hızında küçük ama anlamlı bir adımla başla.','Learn, reflect, create. Begin the new year with a small, meaningful step at your own pace.'],
+ daysNum:['7 gün','7 days'],date:['25–31 Aralık 2026','December 25–31, 2026'],
+ prizes:['2.000 · 1.500 · 1.000 TL','TRY 2,000 · 1,500 · 1,000'],free:['Ücretsiz','Free'],age:['14–19 yaş','Ages 14–19'],
+ access:['Etkinlik başlamadan önce başvur; katılım kodu veli/vasinin (18+ için kendi) e-posta onayından sonra oluşur.','Apply before the event starts; the access code is issued after email approval by a guardian (or by the adult participant).'],
+ start:['Katılımcı ekranını aç','Open participant portal'],journey:['Yedi günlük yolculuk','Your seven-day journey'],rulesTitle:['Katılım ilkeleri','Participation principles'],
+ rules:['Ücretsiz ve beceriye dayalı. Takip, beğeni, satın alma veya kura yok. Kişisel bilgiler ve psikolojik deneyimler yarışma içeriği değildir. İlk üç derece toplam puana göre belirlenir; kazanan LC Waikiki Dijital Hediye Kartı veya Amazon.com.tr Hediye Kartı seçer. Ayrıntılar katılımcı ekranında.','Free and skill-based. No following, likes, purchases or random draws. Personal information and psychological experiences are not contest content. The three highest total scores win; each winner selects an LC Waikiki or Amazon.com.tr gift card. Details are in the participant portal.'],
+ blog:['Fern & Hearth Therapy bloguna dön','Return to the Fern & Hearth Therapy blog'],disclaimer:['Eğitsel etkinliktir; psikolojik değerlendirme veya tedavi değildir.','An educational event, not psychological assessment or treatment.']
+};
+let lang=0;const $=id=>document.getElementById(id);
+function render(){document.documentElement.lang=lang?'en':'tr';$('language').textContent=lang?'TR':'EN';Object.entries(data).forEach(([k,v])=>$(k).textContent=v[lang]);$('dayList').replaceChildren();days.forEach((d,i)=>{const row=document.createElement('div');row.className='day';const n=document.createElement('span');n.className='num';n.textContent=i+1;const t=document.createElement('strong');t.textContent=d[lang];row.append(n,t);$('dayList').append(row)});$('start').href=APP_URL;$('start').removeAttribute('aria-disabled');$('setup').hidden=true;}
+$('language').addEventListener('click',()=>{lang=1-lang;render()});$('start').addEventListener('click',e=>{if($('start').getAttribute('aria-disabled')==='true')e.preventDefault()});render();
+</script>
+</body>
+</html>
