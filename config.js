@@ -1,2 +1,2 @@
-// Yalnızca Cloudflare Worker'ın herkese açık /api adresi. Gizli anahtar YAZMAYIN.
-window.FERN_API_URL='https://WORKER-ADI.HESAP-ADI.workers.dev/api';
+window.FERN_API_URL =
+  'https://fern-challenge-api.velvetasoft.workers.dev/api';
