@@ -70,6 +70,7 @@ function renderLogin(){view='login';reset();if(!eventInfo){const b=box();heading
   const label=el('label','field',tr('Katılım kodu','Access code'));label.htmlFor='code';const input=el('input');input.id='code';input.type='text';input.autocomplete='off';input.spellcheck=false;input.maxLength=32;input.placeholder=tr('32 karakterli özel kod','32-character private code');input.setAttribute('aria-label',label.textContent);
   const st=el('div','status');const go=btn(tr('Giriş yap','Enter'),async()=>{if(busy)return;const v=input.value.trim();busy=true;go.disabled=true;msg(st,tr('Kontrol ediliyor…','Checking…'));try{model=await api('enter',v);code=v;preferredRegion=model.country;regionPinned=true;eventInfo=model.event;renderDashboard()}catch(err){msg(st,err.message,true)}finally{busy=false;go.disabled=false}});
   input.addEventListener('keydown',ev=>{if(ev.key==='Enter')go.click()});add(b,label,input,el('p','notice',tr('Kodunu kimseyle paylaşma. Kod cihazda kalıcı saklanmaz.','Do not share your code. It is not stored permanently on the device.')),go,st);rules(b);
+  if(query.get('entry')==='1')requestAnimationFrame(()=>b.scrollIntoView({block:'start'}));
 }
 
 function loadTurnstile(){
@@ -163,7 +164,30 @@ function renderDay(){view='day';reset();const b=box();add(b,btn(tr('← Görevle
 // Approval view: visiting the link is read-only; only the explicit button changes state.
 function renderConsent(){
   view='consent';reset();const b=box('hero');heading(b,tr('Katılım onayı','Participation consent'),tr('Fern Challenge · Güvenli e-posta onayı','Fern Challenge · Secure email confirmation'));
-  if(consentResult){const r=box();heading(r,tr('Onay tamamlandı','Approval complete'));add(r,el('p','',tr('Katılım kodunu güvenli bir yere kaydet. Bu kod yalnızca bir kez gösterilir. Veliysen yalnızca ilgili gence ilet.','Save the private access code. It is shown once. Guardians should share it only with the registered young participant.')));const inp=el('input');inp.type='text';inp.readOnly=true;inp.value=consentResult.code;inp.setAttribute('aria-label',tr('Katılım kodu','Access code'));inp.onclick=()=>inp.select();add(r,inp,btn(tr('Kodu seç','Select code'),()=>{inp.focus();inp.select()},'secondary'),el('p','notice',tr('Daha sonra normal etkinlik bağlantısından giriş yapabilirsiniz.','Use the regular event link to sign in later.')));return;}
+  if(consentResult){
+    const r=box();heading(r,tr('Onay tamamlandı','Approval complete'));
+    add(r,el('p','',tr('Katılım kodunu güvenli bir yere kaydet. Bu kod yalnızca bir kez gösterilir. Veliysen yalnızca ilgili gence ilet.','Save your private access code. It is shown only once. Guardians should share it only with the registered young participant.')));
+    const inp=el('input');inp.type='text';inp.readOnly=true;inp.value=consentResult.code;inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('aria-label',tr('Katılım kodu','Access code'));inp.onclick=()=>inp.select();
+    const actions=el('div','row');actions.style.marginTop='12px';
+    const st=el('div','status');st.setAttribute('role','status');
+    const copy=btn(tr('Kodu kopyala','Copy code'),async()=>{
+      let copied=false;
+      try{await navigator.clipboard.writeText(inp.value);copied=true;}
+      catch{
+        inp.focus();inp.select();inp.setSelectionRange(0,inp.value.length);
+        try{copied=document.execCommand('copy');}catch{}
+      }
+      if(copied)msg(st,tr('Katılım kodu kopyalandı. Güvenli bir yere kaydet.','Access code copied. Save it somewhere safe.'));
+      else{inp.focus();inp.select();inp.setSelectionRange(0,inp.value.length);msg(st,tr('Kod seçildi. Kopyala komutuyla elle kopyala.','Code selected. Use the Copy command to copy it manually.'));}
+    },'secondary');
+    const entry=el('a','',tr('Katılımcı girişine git','Go to participant sign-in'));
+    entry.href='participant.html?'+new URLSearchParams({lang,country:consentModel?.country||preferredRegion,v:'42',entry:'1'}).toString();
+    entry.target='_blank';entry.rel='noopener noreferrer';
+    entry.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:12px 18px;border-radius:12px;background:var(--green);color:white;font-weight:650;text-decoration:none;';
+    add(actions,copy,entry);
+    add(r,inp,actions,st,el('p','notice',tr('1. Kodu kopyala ve güvenli bir yere kaydet. 2. Katılımcı girişine git. 3. Açılan ekranda kodu yapıştır ve giriş yap. Onay ekranı bu sekmede açık kalır.','1. Copy and safely save the code. 2. Go to participant sign-in. 3. Paste the code and sign in. This approval page stays open in this tab.')));
+    return;
+  }
   if(consentError){add(b,el('p','error',consentError),el('p','notice',tr('Düzenleyiciyle iletişime geçip yeni bağlantı isteyin.','Contact the organizer to request a new link.')));return;}
   if(!consentModel){add(b,el('p','sub',tr('Bağlantı kontrol ediliyor…','Checking link…')));return;}
   const x=consentModel,guardian=x.role==='GUARDIAN',r=box();heading(r,tr(x.titleTR,x.titleEN));add(r,el('p','',tr('Takma ad: ','Alias: ')+x.alias+' · '+tr('Yaş: ','Age: ')+x.age),el('p','sub',date(x.start)+' — '+date(x.end)),el('p','notice',tr('Düzenleyen: ','Organizer: ')+x.organizer+' · '+x.contact),el('p','notice',tr('Bilgilendirme sürümü: ','Notice version: ')+x.version+' · '+tr('Bağlantı son kullanım: ','Link expires: ')+date(x.expires)));
