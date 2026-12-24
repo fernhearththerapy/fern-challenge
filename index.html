@@ -20,15 +20,15 @@
 <p id="lead">Öğren, düşün, üret. Yeni yıla kendi hızında küçük ama anlamlı bir adımla başla.</p>
 <div class="stats">
 <div class="stat"><strong id="daysNum">7 gün</strong><span id="date">25–31 Aralık 2026</span></div>
-<div class="stat"><strong>4.500 TL</strong><span id="prizes">2.000 · 1.500 · 1.000 TL</span></div>
+<div class="stat"><strong id="budget">4.500 TL</strong><span id="prizes">2.000 · 1.500 · 1.000 TL</span></div>
 <div class="stat"><strong id="free">Ücretsiz</strong><span id="age">14–19 yaş</span></div>
 </div>
-<a class="cta" id="start" aria-disabled="true" href="#">Katılımcı ekranını aç</a>
-<p class="small" id="access">Etkinlik başlamadan önce başvur; katılım kodu veli/vasinin (18+ için kendi) e-posta onayından sonra oluşur.</p>
+<label for="country" id="countryLabel" class="small">Katılım ülkesi</label> <select id="country" style="font:inherit;padding:8px;border:1px solid #aebdb3;border-radius:10px;background:#fff;color:#153b2a"><option value="TR">Türkiye</option><option value="US">United States / ABD</option></select><p></p><a class="cta" id="start" aria-disabled="true" href="#">Katılımcı ekranını aç</a>
+<p class="small" id="access">Etkinlik başlamadan önce başvur; katılım kodu veli/vasinin (yasal olarak reşit ise kendi) e-posta onayından sonra oluşur.</p>
 <p class="small" id="setup" hidden></p>
 </section>
 <section><h2 id="journey">Yedi günlük yolculuk</h2><div class="days" id="dayList"></div></section>
-<section class="fine"><h2 id="rulesTitle">Katılım ilkeleri</h2><p id="rules">Ücretsiz ve beceriye dayalı. Takip, beğeni, satın alma veya kura yok. Kişisel bilgiler ve psikolojik deneyimler yarışma içeriği değildir. İlk üç derece toplam puana göre belirlenir; kazanan LC Waikiki Dijital Hediye Kartı veya Amazon.com.tr Hediye Kartı seçer. Ayrıntılar katılımcı ekranında.</p>
+<section class="fine"><h2 id="rulesTitle">Katılım ilkeleri</h2><p id="rules">Ücretsiz ve beceriye dayalı. Takip, beğeni, satın alma veya kura yok. Kişisel bilgiler ve psikolojik deneyimler yarışma içeriği değildir. Her ülkenin ilk üç derecesi ayrı belirlenir. Türkiye: LC Waikiki veya Amazon.com.tr; ABD: Amazon.com veya Target hediye kartı. Ayrıntılar katılımcı ekranında.</p>
 <p><a href="https://www.fernhearththerapy.com/" id="blog">Fern &amp; Hearth Therapy bloguna dön</a></p>
 <p id="disclaimer">Eğitsel etkinliktir; psikolojik değerlendirme veya tedavi değildir.</p></section>
 </main>
@@ -40,15 +40,15 @@ const data={
  title:['7 Gün, 7 Küçük Adım','7 Days, 7 Little Steps'],
  lead:['Öğren, düşün, üret. Yeni yıla kendi hızında küçük ama anlamlı bir adımla başla.','Learn, reflect, create. Begin the new year with a small, meaningful step at your own pace.'],
  daysNum:['7 gün','7 days'],date:['25–31 Aralık 2026','December 25–31, 2026'],
- prizes:['2.000 · 1.500 · 1.000 TL','TRY 2,000 · 1,500 · 1,000'],free:['Ücretsiz','Free'],age:['14–19 yaş','Ages 14–19'],
- access:['Etkinlik başlamadan önce başvur; katılım kodu veli/vasinin (18+ için kendi) e-posta onayından sonra oluşur.','Apply before the event starts; the access code is issued after email approval by a guardian (or by the adult participant).'],
+ countryLabel:['Katılım ülkesi','Country of residence'],prizes:['2.000 · 1.500 · 1.000 TL','$40 · $30 · $20'],free:['Ücretsiz','Free'],age:['14–19 yaş','Ages 14–19'],
+ access:['Etkinlik başlamadan önce başvur; katılım kodu veli/vasinin (yasal olarak reşit ise kendi) e-posta onayından sonra oluşur.','Apply before the event starts; the access code is issued after email approval by a guardian (or by the adult participant).'],
  start:['Katılımcı ekranını aç','Open participant portal'],journey:['Yedi günlük yolculuk','Your seven-day journey'],rulesTitle:['Katılım ilkeleri','Participation principles'],
- rules:['Ücretsiz ve beceriye dayalı. Takip, beğeni, satın alma veya kura yok. Kişisel bilgiler ve psikolojik deneyimler yarışma içeriği değildir. İlk üç derece toplam puana göre belirlenir; kazanan LC Waikiki Dijital Hediye Kartı veya Amazon.com.tr Hediye Kartı seçer. Ayrıntılar katılımcı ekranında.','Free and skill-based. No following, likes, purchases or random draws. Personal information and psychological experiences are not contest content. The three highest total scores win; each winner selects an LC Waikiki or Amazon.com.tr gift card. Details are in the participant portal.'],
+ rules:['Ücretsiz ve beceriye dayalı. Takip, beğeni, satın alma veya kura yok. Kişisel bilgiler ve psikolojik deneyimler yarışma içeriği değildir. Her ülkenin ilk üç derecesi ayrı belirlenir. Türkiye: LC Waikiki veya Amazon.com.tr; ABD: Amazon.com veya Target hediye kartı. Ayrıntılar katılımcı ekranında.','Free and skill-based. No following, likes, purchases or random draws. Personal information and psychological experiences are not contest content. The three highest scores in each country qualify separately. US: Amazon.com or Target gift cards; Türkiye: LC Waikiki or Amazon.com.tr gift cards. Details are in the participant portal.'],
  blog:['Fern & Hearth Therapy bloguna dön','Return to the Fern & Hearth Therapy blog'],disclaimer:['Eğitsel etkinliktir; psikolojik değerlendirme veya tedavi değildir.','An educational event, not psychological assessment or treatment.']
 };
-let lang=0;const $=id=>document.getElementById(id);
-function render(){document.documentElement.lang=lang?'en':'tr';$('language').textContent=lang?'TR':'EN';Object.entries(data).forEach(([k,v])=>$(k).textContent=v[lang]);$('dayList').replaceChildren();days.forEach((d,i)=>{const row=document.createElement('div');row.className='day';const n=document.createElement('span');n.className='num';n.textContent=i+1;const t=document.createElement('strong');t.textContent=d[lang];row.append(n,t);$('dayList').append(row)});$('start').href=APP_URL;$('start').removeAttribute('aria-disabled');$('setup').hidden=true;}
-$('language').addEventListener('click',()=>{lang=1-lang;render()});$('start').addEventListener('click',e=>{if($('start').getAttribute('aria-disabled')==='true')e.preventDefault()});render();
+let lang=0, country='TR', pinned=false;const $=id=>document.getElementById(id);
+function render(){document.documentElement.lang=lang?'en':'tr';$('language').textContent=lang?'TR':'EN';Object.entries(data).forEach(([k,v])=>$(k).textContent=v[lang]);$('dayList').replaceChildren();days.forEach((d,i)=>{const row=document.createElement('div');row.className='day';const n=document.createElement('span');n.className='num';n.textContent=i+1;const t=document.createElement('strong');t.textContent=d[lang];row.append(n,t);$('dayList').append(row)});$('country').value=country;$('budget').textContent=country==='US'?'$90':'4.500 TL';$('prizes').textContent=country==='US'?'$40 · $30 · $20':'2.000 · 1.500 · 1.000 TL';$('start').href=APP_URL+'?lang='+(lang?'en':'tr')+'&country='+country+'&v=3';$('start').removeAttribute('aria-disabled');$('setup').hidden=true;}
+$('language').addEventListener('click',()=>{lang=1-lang;if(!pinned)country=lang?'US':'TR';render()});$('country').addEventListener('change',()=>{country=$('country').value;pinned=true;render()});$('start').addEventListener('click',e=>{if($('start').getAttribute('aria-disabled')==='true')e.preventDefault()});render();
 </script>
 </body>
 </html>
