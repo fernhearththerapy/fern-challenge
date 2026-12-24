@@ -77,7 +77,7 @@ function loadTurnstile(){
   if(turnLoad)return turnLoad;
   turnLoad=new Promise((resolve,reject)=>{
     const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
-    script.onload=()=>{if(!window.turnstile){script.remove();turnLoad=null;reject(Error('Security check unavailable'));return;}window.turnstile.ready(()=>resolve(window.turnstile));};
+    script.onload=()=>{if(!window.turnstile){script.remove();turnLoad=null;reject(Error('Security check unavailable'));return;}resolve(window.turnstile);};
     script.onerror=()=>{script.remove();turnLoad=null;reject(Error('Security check unavailable'));};
     document.head.append(script);
   });return turnLoad;
